@@ -1,0 +1,19 @@
+﻿@model Library.Models.Member
+<h2>Add New Member</h2>
+<form asp-action="Add" method="post">
+	<div>
+		<input asp-for="MemberId" type="hidden" />
+	</div>
+	<div>
+		<label>Name</label>
+		<input asp-for="MemberName" />
+	</div>
+	<div>
+		<label>Email</label>
+		<input asp-for="MemberEmail" />
+	</div>
+	
+	<div>
+		<button type="submit">Save</button>
+	</div>
+</form>

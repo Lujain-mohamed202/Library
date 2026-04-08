@@ -1,0 +1,33 @@
+﻿@model List<Library.Models.Borrow>
+<h2>Borrow Records</h2>
+
+<form asp-action="Index" method="post">
+	<select name="Status" class="form-select">
+		<option value="">All</option>
+		<option value="Returned">Returned</option>
+		<option value="Borrowed">Borrowed</option>
+		
+	</select>
+	<button type="submit">Filter</button>
+</form>
+<table class="table">
+	<thead>
+		<tr>
+			<th>Return Date</th>
+			<th>Borrow Date</th>
+			<th>Member</th>
+			<th>Book</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach(var i in Model)
+		{
+			<tr>
+				<td>@i.ReturnDate</td>
+				<td>@i.BorrowDate</td>
+				<td>@i.member.MemberName</td>
+				<td>@i.book.Title</td>
+			</tr>
+		}
+	</tbody>
+</table>

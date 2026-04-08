@@ -1,0 +1,33 @@
+﻿@model List<Library.Models.Member>
+<h2>Members</h2>
+<a href="/Book/Add">Add New Member</a>
+<table class="table" border="1">
+
+	<thead>
+		<tr>
+			<th>Id</th>
+			<th>Name</th>
+			<th>Email</th>
+			
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var i in Model)
+		{
+			<tr>
+				<td>@i.MemberId</td>
+				<td>@i.MemberName</td>
+				<td>@i.MemberEmail</td>
+				
+				<td>
+					<a href="/Member/Delete/@i.MemberId">Delete</a>
+				</td>
+				<td>
+					<a href="/Member/Edit/@i.MemberId">Edit</a>
+				</td>
+			</tr>
+			
+		}
+	</tbody>
+</table>
+
